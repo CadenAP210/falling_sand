@@ -1,0 +1,13 @@
+{
+  "name": "falling-sand",
+  "version": "1.0.0",
+  "description": "A falling-sand sandbox where every cell has a temperature",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "experiments": "node experiments/run.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

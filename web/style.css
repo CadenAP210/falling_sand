@@ -1,0 +1,203 @@
+/* A glass tank on a limestone bench. The tank is the bold thing: a heavy
+   frame around a dark interior where the materials supply all the colour.
+   Archivo carries the type: expanded and heavy for the title, normal width
+   for everything you click. */
+:root {
+  --bench: #d3d8d4;
+  --bench-deep: #c3c9c5;
+  --ink: #22303a;
+  --ink-soft: #52606a;
+  --frame: #3b434a;
+  --frame-light: #59636b;
+  --glass: #181a1f;
+  --picked: #ffffff;
+  --font: "Archivo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bench);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+  font-variation-settings: "wdth" 100;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 2.5rem;
+  padding: 1.8rem clamp(1rem, 3vw, 2.5rem) 1.2rem;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.lede { margin: 0; max-width: 36rem; color: var(--ink-soft); }
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 750;
+  font-variation-settings: "wdth" 112;
+}
+
+main {
+  display: grid;
+  /* the tank is as wide as the window allows, but never so tall that the toolbar drops off screen */
+  grid-template-columns: minmax(0, calc((100vh - 15rem) * 16 / 9 + 20px)) 17.5rem;
+  justify-content: start;
+  gap: 1.75rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 1.5rem;
+  align-items: start;
+}
+
+/* ---- the tank */
+.tank {
+  padding: 10px;
+  background: linear-gradient(180deg, var(--frame-light), var(--frame) 40%);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 0 -4px var(--bench-deep);
+}
+
+#world {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  background: var(--glass);
+  border-radius: 3px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.4rem;
+  margin-top: 1.1rem;
+}
+
+.readout {
+  margin: 0 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  min-width: 8rem;
+  text-align: right;
+}
+
+label.check { display: flex; gap: 0.45rem; align-items: center; }
+label.size { display: flex; gap: 0.5rem; align-items: center; }
+input[type="range"] { width: 7rem; accent-color: var(--ink); }
+input[type="checkbox"] { accent-color: var(--ink); width: 1.05rem; height: 1.05rem; }
+output { font-variant-numeric: tabular-nums; min-width: 1.5em; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bench);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.38rem 0.95rem;
+  cursor: pointer;
+}
+button:hover { background: #e4e8e5; }
+
+button.primary {
+  background: var(--ink);
+  color: #fff;
+  min-width: 6rem;
+}
+button.primary:hover { background: #33434f; }
+
+:focus-visible { outline: 3px solid #1f74c4; outline-offset: 2px; }
+
+/* ---- side column */
+.side { display: grid; gap: 1.4rem; }
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: var(--glass);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 0 0 1.5px var(--frame);
+}
+.tile:hover { background: var(--glass); box-shadow: 0 0 0 1.5px var(--ink), 0 3px 0 var(--bench-deep); }
+.tile canvas {
+  display: block;
+  width: 100%;
+  height: 2.4rem;
+  image-rendering: pixelated;
+}
+.tile .name {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.2rem 0.4rem 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 82; /* condensed, so "Gunpowder" fits beside its key */
+  line-height: 1.2;
+  background: var(--frame);
+}
+.tile kbd {
+  font: inherit;
+  font-weight: 400;
+  opacity: 0.65;
+}
+.tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--picked);
+}
+.tile[aria-pressed="true"] .name { background: var(--ink); }
+
+.scenes { display: flex; flex-direction: column; align-items: stretch; gap: 0.35rem; }
+.scenes button { text-align: left; font-weight: 500; }
+
+.thermal-key canvas { width: 100%; height: 12px; display: block; border-radius: 2px; }
+.ramp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem;
+  max-width: 64rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+footer a { color: var(--ink); }
+
+@media (max-width: 56rem) {
+  main { grid-template-columns: 1fr; }
+  .palette { grid-template-columns: repeat(5, 1fr); }
+  .readout { margin-left: 0; text-align: left; }
+}
+
+@media (max-width: 34rem) {
+  .palette { grid-template-columns: repeat(3, 1fr); }
+}
