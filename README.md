@@ -2,6 +2,8 @@
 
 A falling-sand sandbox where every cell has a temperature. You draw sand, water, oil, lava, wood, ice, gunpowder and more into a tank and watch them react. Lava boils water into steam, steam rises, cools and rains back down, fire lights wood, and lava that loses enough heat sets into rock. It runs in the browser in plain JavaScript, with no libraries and no build step.
 
+**Play it: https://cadenap210.github.io/falling_sand/**
+
 ![the app](results/app.jpg)
 
 *The volcano scene a few seconds in. Lava from the vent runs down the cone and crusts over as it cools, and the chamber inside still glows.*
