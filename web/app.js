@@ -113,10 +113,13 @@ function loadScene(key) {
   SCENES[key].build(world);
   state.world = world;
   state.scene = SCENES[key];
+  for (const b of $('scenes').children) b.setAttribute('aria-pressed', String(b.dataset.scene === key));
 }
 
 for (const [key, s] of Object.entries(SCENES)) {
   const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.scene = key;
   b.textContent = s.label;
   b.addEventListener('click', () => loadScene(key));
   $('scenes').append(b);
@@ -177,21 +180,23 @@ canvas.addEventListener('pointerleave', () => {
 
 function readout() {
   const p = state.pointer;
-  if (!p) return '';
+  if (!p) return 'Point at the tank to read a cell';
   const x = Math.floor(p.x);
   const y = Math.floor(p.y);
   const w = state.world;
-  if (!w.inside(x, y)) return '';
+  if (!w.inside(x, y)) return 'Point at the tank to read a cell';
   const i = w.idx(x, y);
   const name = w.type[i] === ID.EMPTY ? 'Air' : MATERIALS[w.type[i]].name;
-  return `${name}, ${Math.round(w.temp[i])} °C`;
+  return `${name}, ${Math.round(w.temp[i])} °C at cell ${x}, ${y}`;
 }
 
 // ---------- controls
 
 function setRunning(on) {
   state.running = on;
-  $('play').textContent = on ? 'Pause' : 'Play';
+  const b = $('play');
+  b.classList.toggle('running', on);
+  b.querySelector('span').textContent = on ? 'Pause' : 'Play';
 }
 
 $('play').addEventListener('click', () => setRunning(!state.running));
@@ -270,5 +275,6 @@ function frame(now) {
 }
 
 pick(state.tool);
+setRunning(true);
 loadScene('volcano');
 requestAnimationFrame(frame);

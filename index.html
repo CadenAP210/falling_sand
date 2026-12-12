@@ -3,59 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Falling sand</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <meta name="description" content="A falling-sand sandbox where every cell has a temperature: lava boils water, steam rains back down, fire lights wood.">
   <link rel="stylesheet" href="web/style.css">
 </head>
 <body>
-  <header class="masthead">
-    <h1>Falling sand</h1>
-    <p class="lede">Pick a material and draw it into the tank. Everything has a temperature, so lava boils water, fire lights wood and steam rains back down.</p>
+  <header class="topbar">
+    <div class="ident">
+      <h1>Falling sand</h1>
+      <p class="sub">Every cell has a temperature. Pick a material and draw it into the tank.</p>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary" type="button" aria-keyshortcuts="Space">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="play-shape" d="M4.5 2.8v10.4L13 8z"/><path class="pause-shape" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        <span>Pause</span>
+      </button>
+      <button id="step" class="quiet" type="button" aria-keyshortcuts="." title="Step one frame (.)">Step</button>
+    </div>
   </header>
 
-  <main>
-    <section class="tank-area" aria-label="Sandbox">
+  <main class="workbench">
+    <section class="stage" aria-label="Sandbox">
       <div class="tank">
         <canvas id="world" aria-label="The sandbox. Drag to draw the selected material."></canvas>
       </div>
-      <div class="toolbar">
-        <button id="play" class="primary" aria-keyshortcuts="Space">Pause</button>
-        <button id="step" aria-keyshortcuts=".">Step</button>
-        <label class="size">Brush
+      <div class="status-bar">
+        <p class="readout" id="readout" aria-live="off">Point at the tank to read a cell</p>
+        <label class="field size">Brush
           <input type="range" id="brush" min="1" max="20" value="5" aria-keyshortcuts="[ ]">
           <output id="brush-out">5</output>
         </label>
-        <label class="check"><input type="checkbox" id="thermal" aria-keyshortcuts="T"> Thermal view</label>
-        <label class="check"><input type="checkbox" id="pressure" checked> Liquids find their level</label>
-        <p class="readout" id="readout" aria-live="off"></p>
+        <label class="switch"><input type="checkbox" id="thermal" aria-keyshortcuts="T"><span class="track" aria-hidden="true"></span>Thermal view <kbd>T</kbd></label>
+        <label class="switch"><input type="checkbox" id="pressure" checked><span class="track" aria-hidden="true"></span>Liquids find their level</label>
       </div>
     </section>
 
-    <aside class="side">
-      <section aria-labelledby="mat-h">
+    <aside class="inspector" aria-label="Materials, tools and scenes">
+      <section class="pane thermal-key" id="thermal-key" hidden aria-label="Thermal colour key">
+        <h2>Temperature</h2>
+        <canvas id="ramp" width="240" height="12" aria-hidden="true"></canvas>
+        <div class="ramp-labels"><span>−60 °C</span><span>20</span><span>400</span><span>1200 °C</span></div>
+      </section>
+      <section class="pane" aria-labelledby="mat-h">
         <h2 id="mat-h">Materials</h2>
         <div class="palette" id="palette"></div>
       </section>
-      <section aria-labelledby="tool-h">
+      <section class="pane" aria-labelledby="tool-h">
         <h2 id="tool-h">Tools</h2>
         <div class="palette tools" id="tools"></div>
       </section>
-      <section aria-labelledby="scene-h">
+      <section class="pane" aria-labelledby="scene-h">
         <h2 id="scene-h">Scenes</h2>
         <div class="scenes" id="scenes"></div>
       </section>
-      <div class="thermal-key" id="thermal-key" hidden>
-        <canvas id="ramp" width="240" height="12" aria-hidden="true"></canvas>
-        <div class="ramp-labels"><span>−60 °C</span><span>20</span><span>400</span><span>1200 °C</span></div>
-      </div>
+      <p class="about">Heat flows between neighbouring cells; melting, boiling, freezing and burning happen at fixed temperatures. Keys: the letter on each tile, Space to pause, T for the thermal view, [ and ] for brush size. Experiments and write-up on <a href="https://github.com/CadenAP210/falling_sand">GitHub</a>.</p>
     </aside>
   </main>
 
-  <footer>
-    <p>Each cell is one material at one temperature. Heat flows between neighbours, and melting, boiling, freezing and burning happen at fixed temperatures. Keys: the letter on each material, Space to pause, T for the thermal view, [ and ] for brush size. Source and experiments on <a href="https://github.com/CadenAP210/falling_sand">GitHub</a>.</p>
-  </footer>
   <script type="module" src="web/app.js"></script>
 </body>
 </html>
