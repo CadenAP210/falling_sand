@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-12T19:28:30.052773+00:00",
+ "title": "Design System: Falling sand",
+ "extensions": {
+  "colorMeta": {
+   "heat-amber": {
+    "role": "primary",
+    "displayName": "Heat Amber",
+    "canonical": "#e3a13b",
+    "tonalRamp": [
+     "#2b1a02",
+     "#3a2a10",
+     "#6b4512",
+     "#a06a1c",
+     "#c98a2c",
+     "#e3a13b",
+     "#f0c27a",
+     "#fbebd0"
+    ]
+   },
+   "bg": {
+    "role": "neutral",
+    "displayName": "Stage Black",
+    "canonical": "#0d1117",
+    "tonalRamp": [
+     "#0d1117",
+     "#151b23",
+     "#1c232d",
+     "#262e39",
+     "#353f4c",
+     "#808b99",
+     "#c9d1d9",
+     "#e6edf3"
+    ]
+   }
+  },
+  "shadows": [
+   {
+    "name": "selected-ring",
+    "value": "0 0 0 1px #e3a13b",
+    "purpose": "Selected material or tool tile."
+   }
+  ],
+  "motion": [
+   {
+    "name": "control-ease",
+    "value": "120ms ease-out",
+    "purpose": "Button and switch colour changes."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "stack",
+    "value": "1000px"
+   },
+   {
+    "name": "narrow",
+    "value": "560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Material Tile",
+   "kind": "custom",
+   "refersTo": "material-tile",
+   "description": "A live sample of a material with its name and key.",
+   "html": "<button class=\"ds-tile\"><span class=\"sw\"></span><span class=\"nm\"><span>Sand</span><kbd>S</kbd></span></button>",
+   "css": ".ds-tile{display:flex;flex-direction:column;width:96px;padding:0;overflow:hidden;border:1px solid #353f4c;border-radius:6px;background:#0d1117;color:#e6edf3;cursor:pointer;font:500 12px system-ui,sans-serif}.ds-tile .sw{height:26px;background:#d8b878}.ds-tile .nm{display:flex;justify-content:space-between;padding:4px 7px 5px;background:#1c232d}.ds-tile kbd{color:#8b96a3;font:11px system-ui}.ds-tile:hover{border-color:#4a5563}.ds-tile:focus-visible{outline:2px solid #6ca4f8;outline-offset:2px}.ds-tile:active{transform:translateY(1px)}"
+  },
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Play when paused.",
+   "html": "<button class=\"ds-btn-primary\">Play</button>",
+   "css": ".ds-btn-primary{background:#e3a13b;color:#2b1a02;border:0;border-radius:6px;padding:9px 18px;font:600 14px system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#f0b453}.ds-btn-primary:focus-visible{outline:2px solid #6ca4f8;outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}"
+  },
+  {
+   "name": "Quiet Button",
+   "kind": "button",
+   "refersTo": "button-quiet",
+   "description": "Step and other secondary actions.",
+   "html": "<button class=\"ds-btn-quiet\">Step</button>",
+   "css": ".ds-btn-quiet{background:#1c232d;color:#e6edf3;border:1px solid #353f4c;border-radius:6px;padding:6px 12px;font:500 14px system-ui,sans-serif;cursor:pointer}.ds-btn-quiet:hover{background:#242c37}.ds-btn-quiet:focus-visible{outline:2px solid #6ca4f8;outline-offset:2px}"
+  },
+  {
+   "name": "Scene Row",
+   "kind": "nav",
+   "description": "Loads a starting scene.",
+   "html": "<button class=\"ds-scene on\">Volcano and lake</button>",
+   "css": ".ds-scene{display:block;width:280px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:none;color:#e6edf3;font:14px system-ui,sans-serif;text-align:left;cursor:pointer}.ds-scene:hover{background:#1c232d}.ds-scene.on{background:rgba(227,161,59,.12);border-color:rgba(227,161,59,.45)}.ds-scene:focus-visible{outline:2px solid #6ca4f8}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Instrument Bench",
+  "overview": "A workbench around one tank. The tank canvas is the largest thing on the page and the only place with real colour; the materials and the thermal ramp supply it. Around it sit quiet instruments: a top bar with play/pause and step, a status bar that reads out the cell under the pointer, and an inspector of live material tiles, tools and scenes. The craft bar is Chrome DevTools and Observable. The earlier glass-tank-on-a-limestone-bench look was replaced by this category standard.",
+  "keyCharacteristics": [
+   "Colour belongs to the materials; the UI is neutral.",
+   "Amber marks the selected tool or scene, an echo of heat.",
+   "Every material and toggle shows its keyboard key."
+  ],
+  "rules": [
+   {
+    "name": "Materials Own the Colour Rule",
+    "body": "No UI surface uses a saturated colour except amber for selection and blue for focus.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Do keep the tank the largest surface at 16:9.",
+   "Do show each control's keyboard key.",
+   "Do keep temperatures in tabular figures with \u00b0C."
+  ],
+  "donts": [
+   "Don't give UI chrome saturated colour; the materials need the contrast.",
+   "Don't wrap panes in cards or shadows."
+  ]
+ }
+}
